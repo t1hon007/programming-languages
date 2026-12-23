@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Счётчик нажатий</string>
+    <string name="hit">Нажать на звезду</string>
+    <string name="counter">Нажатий на звезду — %1$d</string>
+    <string name="click">Нажать</string>
+    <string name="reset">Сбросить</string>
+    <string name="button_count">Нажатий на кнопку — %1$d</string>
+    <string name="title">Нажми на звезду</string>
+</resources>

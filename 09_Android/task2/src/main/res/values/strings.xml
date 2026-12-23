@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Как настроение?</string>
+    <string name="name">Как тебя зовут?</string>
+    <string name="mood">Какое у тебя настроение?</string>
+    <string name="good">Радостное</string>
+    <string name="neutral">Спокойное</string>
+    <string name="bad">Грустное</string>
+    <string name="reply">Ответить</string>
+    <string name="missing_name">Введи имя</string>
+    <string name="missing_mood">Выбери настроение</string>
+    <string name="cheer">%1$s, здорово! Делись улыбкой!</string>
+    <string name="calm">%1$s, пусть день пройдёт спокойно.</string>
+    <string name="support">%1$s, надеюсь, скоро станет легче.</string>
+    <string name="start">Привет!</string>
+    <string name="face">Настроение</string>
+</resources>

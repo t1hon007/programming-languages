@@ -1,0 +1,47 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:id="@+id/root_layout" android:background="#FFFFFF" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center" android:padding="20dp">
+        <TextView android:id="@+id/sample"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/sample" android:textSize="28sp" android:gravity="center"
+            android:textStyle="bold" android:textColor="#142846" />
+        <TextView android:id="@+id/size"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:textSize="18sp" android:textColor="#142846" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center" android:orientation="horizontal">
+        <Button android:id="@+id/minus"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/minus" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+        <Button android:id="@+id/plus"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/plus" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+        </LinearLayout>
+        <Button android:id="@+id/reset"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/reset" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+        <TextView android:id="@+id/background"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:textSize="18sp" android:textColor="#142846" />
+        <Button android:id="@+id/red"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/red" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+        <Button android:id="@+id/green"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/green" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+        <Button android:id="@+id/blue"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="5dp" android:text="@string/blue" android:textSize="16sp" android:gravity="center"
+            android:textAllCaps="false" android:minHeight="48dp" />
+
+    </LinearLayout>
+</ScrollView>

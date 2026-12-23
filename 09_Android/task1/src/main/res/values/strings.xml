@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Визитка</string>
+    <string name="full_name">Тихонов Владислав Ильич</string>
+    <string name="role">Студент группы ЕТ-203. Разработка на Kotlin</string>
+    <string name="contact">https://github.com/t1hon007</string>
+    <string name="photo">Фотография разработчика</string>
+    <string name="select">Выбрать фото</string>
+    <string name="error">Не удалось открыть изображение</string>
+</resources>

@@ -1,0 +1,13 @@
+target/
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.iml
+node_modules/
+dist/
+.env
+*.exe
+*.apk
+~$*
