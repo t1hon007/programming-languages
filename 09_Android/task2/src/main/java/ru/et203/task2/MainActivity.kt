@@ -3,56 +3,62 @@ package ru.et203.task2
 import android.app.Activity
 import android.os.Bundle
 import android.widget.*
-import android.view.inputmethod.InputMethodManager
 
 class MainActivity : Activity() {
-    private lateinit var face: ImageView
-    private lateinit var message: TextView
-    private var answer = 0
-    private var user = ""
+    private var name = ""
+    private var mood = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        val name = findViewById<EditText>(R.id.name)
-        val mood = findViewById<RadioGroup>(R.id.mood)
-        face = findViewById(R.id.face)
-        message = findViewById(R.id.message)
-        user = savedInstanceState?.getString("user") ?: ""
-        answer = savedInstanceState?.getInt("answer") ?: 0
-        if (answer != 0) display()
 
-        findViewById<Button>(R.id.reply).setOnClickListener {
-            val input = name.text.toString().trim()
-            if (input.isEmpty()) {
-                name.error = getString(R.string.missing_name)
-                return@setOnClickListener
-            }
-            if (mood.checkedRadioButtonId == -1) {
+        val input = findViewById<EditText>(R.id.name)
+        val options = findViewById<RadioGroup>(R.id.mood)
+        val button = findViewById<Button>(R.id.reply)
+
+        if (savedInstanceState != null) {
+            name = savedInstanceState.getString("name", "")
+            mood = savedInstanceState.getInt("mood")
+            showAnswer()
+        }
+
+        button.setOnClickListener {
+            if (input.text.isBlank()) {
+                input.error = getString(R.string.missing_name)
+            } else if (options.checkedRadioButtonId == -1) {
                 Toast.makeText(this, R.string.missing_mood, Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+            } else {
+                name = input.text.toString().trim()
+                mood = options.checkedRadioButtonId
+                showAnswer()
             }
-            user = input
-            answer = mood.checkedRadioButtonId
-            getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(name.windowToken, 0)
-            display()
         }
     }
 
-    private fun display() {
-        val (image, text, label) = when (answer) {
-            R.id.good -> Triple(R.drawable.happy, R.string.cheer, R.string.good)
-            R.id.bad -> Triple(R.drawable.sad, R.string.support, R.string.bad)
-            else -> Triple(R.drawable.calm, R.string.calm, R.string.neutral)
+    private fun showAnswer() {
+        val face = findViewById<ImageView>(R.id.face)
+        val text = findViewById<TextView>(R.id.message)
+
+        when (mood) {
+            R.id.good -> {
+                face.setImageResource(R.drawable.happy)
+                text.text = getString(R.string.cheer, name)
+            }
+            R.id.neutral -> {
+                face.setImageResource(R.drawable.calm)
+                text.text = getString(R.string.calm, name)
+            }
+            R.id.bad -> {
+                face.setImageResource(R.drawable.sad)
+                text.text = getString(R.string.support, name)
+            }
         }
-        face.setImageResource(image)
-        face.contentDescription = getString(label)
-        message.text = getString(text, user)
     }
 
+    // Запоминаем ответ при повороте экрана.
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString("user", user)
-        outState.putInt("answer", answer)
+        outState.putString("name", name)
+        outState.putInt("mood", mood)
         super.onSaveInstanceState(outState)
     }
 }

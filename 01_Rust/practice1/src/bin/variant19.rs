@@ -1,27 +1,26 @@
-use std::io::{self, Write};
+use std::io;
 
 fn main() {
-    let months = [
-        "Январь",
-        "Февраль",
-        "Март",
-        "Апрель",
-        "Май",
-        "Июнь",
-        "Июль",
-        "Август",
-        "Сентябрь",
-        "Октябрь",
-        "Ноябрь",
-        "Декабрь",
-    ];
+    println!("Введите номер месяца от 1 до 12:");
+    let mut input = String::new();
+    io::stdin().read_line(&mut input).unwrap();
 
-    print!("Введите номер месяца (1–12): ");
-    io::stdout().flush().unwrap();
-    let mut line = String::new();
-    io::stdin().read_line(&mut line).unwrap();
-    match line.trim().parse::<usize>() {
-        Ok(number @ 1..=12) => println!("{}", months[number - 1]),
+    // Если введён текст, получим 0 и перейдём в последнюю ветку.
+    let number: i32 = input.trim().parse().unwrap_or(0);
+
+    match number {
+        1 => println!("Январь"),
+        2 => println!("Февраль"),
+        3 => println!("Март"),
+        4 => println!("Апрель"),
+        5 => println!("Май"),
+        6 => println!("Июнь"),
+        7 => println!("Июль"),
+        8 => println!("Август"),
+        9 => println!("Сентябрь"),
+        10 => println!("Октябрь"),
+        11 => println!("Ноябрь"),
+        12 => println!("Декабрь"),
         _ => println!("Ошибка: нужно целое число от 1 до 12"),
     }
 }

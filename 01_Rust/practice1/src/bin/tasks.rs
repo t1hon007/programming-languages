@@ -1,27 +1,45 @@
 fn main() {
+    // 1. Регистр буквы
     let chr: char = 'a';
     if chr.is_lowercase() {
-        println!("{chr} — нижний регистр");
+        println!("{} — нижний регистр", chr);
     } else if chr.is_uppercase() {
-        println!("{chr} — верхний регистр");
+        println!("{} — верхний регистр", chr);
     } else {
-        println!("У символа {chr} нет регистра");
+        println!("У символа нет регистра");
     }
 
+    // 2. Пока последняя цифра равна нулю, убираем её из числа.
     let num: i16 = 12000;
-    let text = num.to_string();
-    let prefix = text.trim_end_matches('0');
-    println!("Нули в конце {num}: {}", &text[prefix.len()..]);
-
-    // Задание 5.3 вынесено в отдельную программу multiples.exe.
-    let arr = [1, 2, 3, 0, 4, 5];
-    if let Some(i) = arr.iter().position(|&x| x == 0) {
-        let left = arr[..i].to_vec();
-        let right = arr[i + 1..].to_vec();
-        println!("До нуля: {left:?}");
-        println!("После нуля: {right:?}");
+    let mut n = num;
+    let mut zeros = String::new();
+    while n != 0 && n % 10 == 0 {
+        zeros.push('0');
+        n /= 10;
     }
+    println!("Нули в конце {}: {}", num, zeros);
 
-    let line = "abc_abc_abc";
-    println!("{}", line.replace('_', " "));
+    // 3. Числа, кратные пяти, выводит программа multiples.rs.
+
+    // 4. До первого нуля заполняем левую часть, затем правую.
+    let arr = [1, 2, 3, 0, 4, 5];
+    let mut left = Vec::new();
+    let mut right = Vec::new();
+    let mut after_zero = false;
+
+    for x in arr {
+        if after_zero {
+            right.push(x);
+        } else if x == 0 {
+            after_zero = true;
+        } else {
+            left.push(x);
+        }
+    }
+    println!("До нуля: {:?}", left);
+    println!("После нуля: {:?}", right);
+
+    // 5. Замена подчёркиваний
+    let text = "abc_abc_abc";
+    println!("{}", text.replace('_', " "));
 }

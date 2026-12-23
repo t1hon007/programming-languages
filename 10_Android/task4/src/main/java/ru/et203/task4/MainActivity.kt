@@ -3,53 +3,71 @@ package ru.et203.task4
 import android.app.Activity
 import android.os.Bundle
 import android.widget.*
-import android.util.TypedValue
 
 class MainActivity : Activity() {
     private var size = 28
     private var color = R.color.white
-    private var label = R.string.white
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         if (savedInstanceState != null) {
             size = savedInstanceState.getInt("size")
             color = savedInstanceState.getInt("color")
-            label = savedInstanceState.getInt("label")
         }
-        findViewById<Button>(R.id.minus).setOnClickListener { resize(size - 2) }
-        findViewById<Button>(R.id.plus).setOnClickListener { resize(size + 2) }
+        showSize()
+        changeColor(color)
+
+        findViewById<Button>(R.id.minus).setOnClickListener {
+            if (size > 12) size -= 2
+            showSize()
+        }
+        findViewById<Button>(R.id.plus).setOnClickListener {
+            if (size < 72) size += 2
+            showSize()
+        }
+
+        findViewById<Button>(R.id.red).setOnClickListener {
+            changeColor(R.color.red)
+        }
+        findViewById<Button>(R.id.green).setOnClickListener {
+            changeColor(R.color.green)
+        }
+        findViewById<Button>(R.id.blue).setOnClickListener {
+            changeColor(R.color.blue)
+        }
         findViewById<Button>(R.id.reset).setOnClickListener {
-            resize(28)
-            paint(R.color.white, R.string.white)
+            size = 28
+            showSize()
+            changeColor(R.color.white)
         }
-        findViewById<Button>(R.id.red).setOnClickListener { paint(R.color.red, R.string.red) }
-        findViewById<Button>(R.id.green).setOnClickListener { paint(R.color.green, R.string.green) }
-        findViewById<Button>(R.id.blue).setOnClickListener { paint(R.color.blue, R.string.blue) }
-        resize(size)
-        paint(color, label)
     }
 
-    private fun resize(value: Int) {
-        size = value.coerceIn(12, 72)
-        findViewById<TextView>(R.id.sample).setTextSize(TypedValue.COMPLEX_UNIT_SP, size.toFloat())
-        findViewById<TextView>(R.id.size).text = getString(R.string.size, size)
-        findViewById<Button>(R.id.minus).isEnabled = size > 12
-        findViewById<Button>(R.id.plus).isEnabled = size < 72
+    private fun showSize() {
+        val text = findViewById<TextView>(R.id.sample)
+        val label = findViewById<TextView>(R.id.size)
+        text.textSize = size.toFloat()
+        label.text = getString(R.string.size, size)
     }
 
-    private fun paint(value: Int, name: Int) {
-        color = value
-        label = name
-        findViewById<ScrollView>(R.id.root_layout).setBackgroundResource(color)
-        findViewById<TextView>(R.id.background).text = getString(R.string.background, getString(label))
+    private fun changeColor(newColor: Int) {
+        color = newColor
+        val screen = findViewById<ScrollView>(R.id.root_layout)
+        val label = findViewById<TextView>(R.id.background)
+        screen.setBackgroundResource(color)
+        val name = when (color) {
+            R.color.red -> R.string.red
+            R.color.green -> R.string.green
+            R.color.blue -> R.string.blue
+            else -> R.string.white
+        }
+        label.text = getString(R.string.background, getString(name))
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putInt("size", size)
         outState.putInt("color", color)
-        outState.putInt("label", label)
         super.onSaveInstanceState(outState)
     }
 }

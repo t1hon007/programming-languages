@@ -4,7 +4,6 @@ import android.app.Activity
 import android.os.Bundle
 import android.widget.*
 
-
 class MainActivity : Activity() {
     private var stars = 0
     private var clicks = 0
@@ -12,31 +11,39 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        stars = savedInstanceState?.getInt("stars") ?: 0
-        clicks = savedInstanceState?.getInt("clicks") ?: 0
-        val image = findViewById<ImageView>(R.id.star)
-        image.setOnClickListener {
+
+        val star = findViewById<ImageView>(R.id.star)
+        val button = findViewById<Button>(R.id.click)
+        val reset = findViewById<Button>(R.id.reset)
+
+        if (savedInstanceState != null) {
+            stars = savedInstanceState.getInt("stars")
+            clicks = savedInstanceState.getInt("clicks")
+        }
+        showCounts()
+
+        star.setOnClickListener {
             stars++
-            image.scaleX = 0.88f
-            image.scaleY = 0.88f
-            image.animate().scaleX(1f).scaleY(1f).setDuration(160).start()
-            refresh()
+            showCounts()
         }
-        findViewById<Button>(R.id.click).setOnClickListener {
+
+        button.setOnClickListener {
             clicks++
-            refresh()
+            showCounts()
         }
-        findViewById<Button>(R.id.reset).setOnClickListener {
+
+        reset.setOnClickListener {
             stars = 0
             clicks = 0
-            refresh()
+            showCounts()
         }
-        refresh()
     }
 
-    private fun refresh() {
-        findViewById<TextView>(R.id.stars).text = getString(R.string.counter, stars)
-        findViewById<TextView>(R.id.clicks).text = getString(R.string.button_count, clicks)
+    private fun showCounts() {
+        val starText = findViewById<TextView>(R.id.stars)
+        val buttonText = findViewById<TextView>(R.id.clicks)
+        starText.text = getString(R.string.counter, stars)
+        buttonText.text = getString(R.string.button_count, clicks)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

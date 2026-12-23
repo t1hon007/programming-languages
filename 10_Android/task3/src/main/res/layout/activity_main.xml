@@ -1,35 +1,77 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#142541" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:gravity="center" android:padding="20dp">
-        <TextView android:id="@+id/title"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/title" android:textSize="24sp" android:gravity="center"
-            android:textColor="#FFFFFF" android:textStyle="bold" />
-        <ImageView android:id="@+id/star"
-            android:layout_width="184dp" android:layout_height="184dp"
-            android:layout_margin="5dp"
-            android:contentDescription="@string/hit" android:src="@drawable/star" android:focusable="true" android:clickable="true" />
-        <TextView android:id="@+id/stars"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:textSize="24sp" android:fontFamily="sans-serif-medium" android:textColor="#FFDA7C" android:accessibilityLiveRegion="polite" />
-        <TextView android:id="@+id/clicks"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:textSize="18sp" android:textColor="#DBE8FF" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:gravity="center" android:orientation="horizontal">
-        <Button android:id="@+id/click"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/click" android:textSize="16sp" android:gravity="center"
-            android:textAllCaps="false" android:minHeight="48dp" />
-        <Button android:id="@+id/reset"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/reset" android:textSize="16sp" android:gravity="center"
-            android:textAllCaps="false" android:minHeight="48dp" />
-        </LinearLayout>
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#142541"
+    android:fillViewport="true">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@string/title"
+            android:textSize="24sp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/star"
+            android:layout_width="184dp"
+            android:layout_height="184dp"
+            android:layout_margin="5dp"
+            android:contentDescription="@string/hit"
+            android:src="@drawable/star"
+            android:focusable="true"
+            android:clickable="true" />
+
+        <TextView
+            android:id="@+id/stars"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:textSize="24sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="#FFDA7C"
+            android:accessibilityLiveRegion="polite" />
+
+        <TextView
+            android:id="@+id/clicks"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:textSize="18sp"
+            android:textColor="#DBE8FF" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center">
+
+            <Button
+                android:id="@+id/click"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:text="@string/click"
+                android:textSize="16sp"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/reset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:text="@string/reset"
+                android:textSize="16sp"
+                android:textAllCaps="false" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

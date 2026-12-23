@@ -1,28 +1,60 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#F1F5FB" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:gravity="center" android:padding="20dp">
-        <ImageView android:id="@+id/photo"
-            android:layout_width="176dp" android:layout_height="176dp"
-            android:layout_margin="5dp"
-            android:src="@drawable/profile" android:scaleType="centerCrop" android:contentDescription="@string/photo" />
-        <TextView android:id="@+id/full_name"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/full_name" android:textSize="25sp" android:gravity="center"
-            android:textStyle="bold" android:textColor="#123450" />
-        <TextView android:id="@+id/role"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/role" android:textSize="18sp" android:gravity="center"
-             />
-        <TextView android:id="@+id/contact"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/contact" android:textSize="17sp" android:gravity="center"
-            android:autoLink="web" android:textColorLink="#085980" />
-        <Button android:id="@+id/select"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_margin="5dp" android:text="@string/select" android:textSize="16sp" android:gravity="center"
-            android:textAllCaps="false" android:minHeight="48dp" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F1F5FB"
+    android:fillViewport="true">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/photo"
+            android:layout_width="176dp"
+            android:layout_height="176dp"
+            android:layout_margin="5dp"
+            android:src="@drawable/profile"
+            android:scaleType="centerCrop"
+            android:contentDescription="@string/photo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@string/full_name"
+            android:textSize="25sp"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textColor="#123450" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@string/role"
+            android:textSize="18sp"
+            android:gravity="center" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@string/contact"
+            android:textSize="17sp"
+            android:gravity="center"
+            android:autoLink="web"
+            android:textColorLink="#085980" />
+
+        <Button
+            android:id="@+id/select"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dp"
+            android:text="@string/select"
+            android:textSize="16sp"
+            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>
