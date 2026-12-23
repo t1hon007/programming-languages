@@ -4,63 +4,34 @@ import android.app.Activity
 import android.os.Bundle
 import android.widget.*
 import android.content.Intent
-import android.net.Uri
 
 class MainActivity : Activity() {
-    private lateinit var photo: ImageView
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        photo = findViewById(R.id.photo)
+        val photo = findViewById<ImageView>(R.id.photo)
         val button = findViewById<Button>(R.id.select)
 
-        // Показываем фотографию, которую выбрали в прошлый раз.
-        val path = getPreferences(MODE_PRIVATE).getString("photo", "")
-        if (!path.isNullOrEmpty()) {
-            showPhoto(Uri.parse(path))
-        }
-        animatePhoto()
-
-        photo.setOnClickListener {
-            animatePhoto()
-        }
-        button.setOnClickListener {
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-            intent.type = "image/*"
-            startActivityForResult(intent, 1)
-        }
-    }
-
-    private fun animatePhoto() {
+        // При запуске картинка опускается сверху.
         photo.translationY = -300f
-        photo.animate().translationY(0f).setDuration(800).start()
-    }
+        photo.animate().translationY(0f).setDuration(800)
 
-    private fun showPhoto(uri: Uri) {
-        photo.setImageURI(uri)
-        if (photo.drawable == null) {
-            photo.setImageResource(R.drawable.profile)
-            Toast.makeText(this, R.string.error, Toast.LENGTH_SHORT).show()
+        button.setOnClickListener {
+            val gallery = Intent(Intent.ACTION_GET_CONTENT)
+            gallery.type = "image/*"
+            startActivityForResult(gallery, 1)
         }
     }
 
+    // Показываем выбранное фото.
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode != 1 || resultCode != RESULT_OK) return
-
-        val uri = data?.data ?: return
-        showPhoto(uri)
-        animatePhoto()
-
-        // Просим Android сохранить доступ к фото после перезапуска.
-        try {
-            contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            val settings = getPreferences(MODE_PRIVATE)
-            settings.edit().putString("photo", uri.toString()).apply()
-        } catch (e: SecurityException) {
-            // Файл доступен только на время этого запуска.
+        if (resultCode == RESULT_OK && data != null) {
+            val photo = findViewById<ImageView>(R.id.photo)
+            photo.setImageURI(data.data)
+            photo.alpha = 0f
+            photo.animate().alpha(1f).setDuration(800)
         }
     }
 }

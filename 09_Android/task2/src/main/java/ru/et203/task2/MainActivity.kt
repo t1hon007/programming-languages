@@ -5,60 +5,43 @@ import android.os.Bundle
 import android.widget.*
 
 class MainActivity : Activity() {
-    private var name = ""
-    private var mood = 0
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val input = findViewById<EditText>(R.id.name)
-        val options = findViewById<RadioGroup>(R.id.mood)
+        val name = findViewById<EditText>(R.id.name)
+        val mood = findViewById<RadioGroup>(R.id.mood)
         val button = findViewById<Button>(R.id.reply)
-
-        if (savedInstanceState != null) {
-            name = savedInstanceState.getString("name", "")
-            mood = savedInstanceState.getInt("mood")
-            showAnswer()
-        }
-
-        button.setOnClickListener {
-            if (input.text.isBlank()) {
-                input.error = getString(R.string.missing_name)
-            } else if (options.checkedRadioButtonId == -1) {
-                Toast.makeText(this, R.string.missing_mood, Toast.LENGTH_SHORT).show()
-            } else {
-                name = input.text.toString().trim()
-                mood = options.checkedRadioButtonId
-                showAnswer()
-            }
-        }
-    }
-
-    private fun showAnswer() {
         val face = findViewById<ImageView>(R.id.face)
         val text = findViewById<TextView>(R.id.message)
 
-        when (mood) {
-            R.id.good -> {
+        button.setOnClickListener {
+            val user = name.text.toString().trim()
+
+            if (user.isEmpty()) {
+                name.error = getString(R.string.missing_name)
+            } else if (mood.checkedRadioButtonId == R.id.good) {
                 face.setImageResource(R.drawable.happy)
-                text.text = getString(R.string.cheer, name)
-            }
-            R.id.neutral -> {
+                text.text = getString(R.string.cheer, user)
+            } else if (mood.checkedRadioButtonId == R.id.neutral) {
                 face.setImageResource(R.drawable.calm)
-                text.text = getString(R.string.calm, name)
-            }
-            R.id.bad -> {
+                text.text = getString(R.string.calm, user)
+            } else if (mood.checkedRadioButtonId == R.id.bad) {
                 face.setImageResource(R.drawable.sad)
-                text.text = getString(R.string.support, name)
+                text.text = getString(R.string.support, user)
+            } else {
+                text.setText(R.string.missing_mood)
             }
         }
     }
 
-    // Запоминаем ответ при повороте экрана.
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString("name", name)
-        outState.putInt("mood", mood)
-        super.onSaveInstanceState(outState)
+    // После поворота Android восстанавливает имя и выбранную кнопку.
+    override fun onRestoreInstanceState(state: Bundle) {
+        super.onRestoreInstanceState(state)
+        val name = findViewById<EditText>(R.id.name)
+        val mood = findViewById<RadioGroup>(R.id.mood)
+        if (name.text.isNotBlank() && mood.checkedRadioButtonId != -1) {
+            findViewById<Button>(R.id.reply).performClick()
+        }
     }
 }

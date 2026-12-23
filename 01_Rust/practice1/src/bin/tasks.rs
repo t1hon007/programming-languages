@@ -28,10 +28,10 @@ fn main() {
     let mut after_zero = false;
 
     for x in arr {
-        if after_zero {
-            right.push(x);
-        } else if x == 0 {
+        if x == 0 {
             after_zero = true;
+        } else if after_zero {
+            right.push(x);
         } else {
             left.push(x);
         }

@@ -25,7 +25,7 @@ type SystemNotification = {
 type Notification = EmailNotification | SmsNotification | SystemNotification;
 
 // Проверяем строку перед тем, как использовать её в сообщении.
-export function parseRecipient(value: unknown): string {
+function parseRecipient(value: unknown): string {
     if (typeof value !== "string" || value.trim() === "") {
         throw new TypeError("Не указан получатель");
     }
@@ -41,13 +41,10 @@ function formatNotification(notification: Notification): string {
     switch (notification.kind) {
         case "email":
             const user = notification.recipient;
-            let name = parseRecipient(user.name);
-            if (user.email) {
-                name += " <" + user.email + ">";
-            }
-            return "Email → " + name + ": " + notification.subject;
+            const address = user.email || user.name;
+            return "Email: " + parseRecipient(address) + " — " + notification.subject;
         case "sms":
-            return "SMS → " + notification.phone + ": " + notification.text;
+            return "SMS: " + notification.phone + " — " + notification.text;
         case "system":
             return "Система [" + notification.code + "]: " + notification.details;
         default:

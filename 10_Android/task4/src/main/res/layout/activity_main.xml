@@ -23,14 +23,6 @@
             android:textStyle="bold"
             android:textColor="#142846" />
 
-        <TextView
-            android:id="@+id/size"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:textSize="18sp"
-            android:textColor="#142846" />
-
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
@@ -67,6 +59,7 @@
 
         <TextView
             android:id="@+id/background"
+            android:text="@string/white"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"

@@ -5,69 +5,45 @@ import android.os.Bundle
 import android.widget.*
 
 class MainActivity : Activity() {
-    private var size = 28
-    private var color = R.color.white
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        if (savedInstanceState != null) {
-            size = savedInstanceState.getInt("size")
-            color = savedInstanceState.getInt("color")
+        val text = findViewById<TextView>(R.id.sample)
+        val screen = findViewById<ScrollView>(R.id.root_layout)
+        val color = findViewById<TextView>(R.id.background)
+        var size = 28f
+
+        findViewById<Button>(R.id.plus).setOnClickListener {
+            if (size < 72) size += 2
+            text.textSize = size
         }
-        showSize()
-        changeColor(color)
 
         findViewById<Button>(R.id.minus).setOnClickListener {
             if (size > 12) size -= 2
-            showSize()
-        }
-        findViewById<Button>(R.id.plus).setOnClickListener {
-            if (size < 72) size += 2
-            showSize()
+            text.textSize = size
         }
 
         findViewById<Button>(R.id.red).setOnClickListener {
-            changeColor(R.color.red)
+            screen.setBackgroundResource(R.color.red)
+            color.setText(R.string.red)
         }
+
         findViewById<Button>(R.id.green).setOnClickListener {
-            changeColor(R.color.green)
+            screen.setBackgroundResource(R.color.green)
+            color.setText(R.string.green)
         }
+
         findViewById<Button>(R.id.blue).setOnClickListener {
-            changeColor(R.color.blue)
+            screen.setBackgroundResource(R.color.blue)
+            color.setText(R.string.blue)
         }
+
         findViewById<Button>(R.id.reset).setOnClickListener {
-            size = 28
-            showSize()
-            changeColor(R.color.white)
+            size = 28f
+            text.textSize = size
+            screen.setBackgroundResource(R.color.white)
+            color.setText(R.string.white)
         }
-    }
-
-    private fun showSize() {
-        val text = findViewById<TextView>(R.id.sample)
-        val label = findViewById<TextView>(R.id.size)
-        text.textSize = size.toFloat()
-        label.text = getString(R.string.size, size)
-    }
-
-    private fun changeColor(newColor: Int) {
-        color = newColor
-        val screen = findViewById<ScrollView>(R.id.root_layout)
-        val label = findViewById<TextView>(R.id.background)
-        screen.setBackgroundResource(color)
-        val name = when (color) {
-            R.color.red -> R.string.red
-            R.color.green -> R.string.green
-            R.color.blue -> R.string.blue
-            else -> R.string.white
-        }
-        label.text = getString(R.string.background, getString(name))
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("size", size)
-        outState.putInt("color", color)
-        super.onSaveInstanceState(outState)
     }
 }

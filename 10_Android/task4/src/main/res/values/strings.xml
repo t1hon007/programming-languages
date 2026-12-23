@@ -1,13 +1,11 @@
 <resources>
     <string name="app_name">Размер шрифта</string>
     <string name="sample">Привет, мир!</string>
-    <string name="size">Размер шрифта — %1$d sp</string>
     <string name="minus">А−</string>
     <string name="plus">А+</string>
     <string name="reset">Сбросить</string>
     <string name="red">Красный</string>
     <string name="green">Зелёный</string>
     <string name="blue">Синий</string>
-    <string name="background">Цвет фона — %1$s</string>
     <string name="white">Белый</string>
 </resources>

@@ -5,9 +5,6 @@ import android.os.Bundle
 import android.widget.*
 
 class MainActivity : Activity() {
-    private var stars = 0
-    private var clicks = 0
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -15,40 +12,29 @@ class MainActivity : Activity() {
         val star = findViewById<ImageView>(R.id.star)
         val button = findViewById<Button>(R.id.click)
         val reset = findViewById<Button>(R.id.reset)
+        val starText = findViewById<TextView>(R.id.stars)
+        val buttonText = findViewById<TextView>(R.id.clicks)
 
-        if (savedInstanceState != null) {
-            stars = savedInstanceState.getInt("stars")
-            clicks = savedInstanceState.getInt("clicks")
-        }
-        showCounts()
+        var stars = 0
+        var clicks = 0
+        starText.text = getString(R.string.counter, stars)
+        buttonText.text = getString(R.string.button_count, clicks)
 
         star.setOnClickListener {
             stars++
-            showCounts()
+            starText.text = getString(R.string.counter, stars)
         }
 
         button.setOnClickListener {
             clicks++
-            showCounts()
+            buttonText.text = getString(R.string.button_count, clicks)
         }
 
         reset.setOnClickListener {
             stars = 0
             clicks = 0
-            showCounts()
+            starText.text = getString(R.string.counter, stars)
+            buttonText.text = getString(R.string.button_count, clicks)
         }
-    }
-
-    private fun showCounts() {
-        val starText = findViewById<TextView>(R.id.stars)
-        val buttonText = findViewById<TextView>(R.id.clicks)
-        starText.text = getString(R.string.counter, stars)
-        buttonText.text = getString(R.string.button_count, clicks)
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt("stars", stars)
-        outState.putInt("clicks", clicks)
-        super.onSaveInstanceState(outState)
     }
 }

@@ -3,6 +3,7 @@
         android:label="@string/app_name" android:icon="@drawable/ic_type"
         android:roundIcon="@drawable/ic_type" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

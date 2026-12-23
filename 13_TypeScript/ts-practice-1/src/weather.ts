@@ -1,12 +1,9 @@
-const temperatures = [12, 18, 25, 7, 21];
+const temperatures: number[] = [12, 18, 25, 7, 21];
+const first = temperatures[0];
 
-export function report(values: number[]) {
-    const first = values[0];
-    if (first === undefined) {
-        console.log("Нет данных");
-        return;
-    }
-
+if (first === undefined) {
+    console.log("Нет данных");
+} else {
     let min = first;
     let max = first;
     let sum = 0;
@@ -14,7 +11,7 @@ export function report(values: number[]) {
     let cool = 0;
     let warm = 0;
 
-    for (const t of values) {
+    for (const t of temperatures) {
         if (t < 10) {
             console.log(t + " °C — холодно");
             cold++;
@@ -31,9 +28,7 @@ export function report(values: number[]) {
         if (t > max) max = t;
     }
 
-    const average = sum / values.length;
+    const average = sum / temperatures.length;
     console.log(`Средняя: ${average.toFixed(1)} °C; минимум: ${min} °C; максимум: ${max} °C`);
     console.log(`Холодно: ${cold}, прохладно: ${cool}, тепло: ${warm}`);
 }
-
-report(temperatures);

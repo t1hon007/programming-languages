@@ -6,22 +6,20 @@ fn read_line() -> String {
     line.trim().to_string()
 }
 
+fn read_number() -> f64 {
+    let line = read_line().replace(',', ".");
+    // Если введён текст, получим специальное значение «не число».
+    line.parse().unwrap_or(f64::NAN)
+}
+
 fn main() {
     println!("Введите первое число:");
-    let first = read_line().replace(',', ".");
+    let a = read_number();
     println!("Введите знак (+, -, *, /):");
     let op = read_line();
     println!("Введите второе число:");
-    let second = read_line().replace(',', ".");
+    let b = read_number();
 
-    let first_number = first.parse::<f64>();
-    let second_number = second.parse::<f64>();
-    if first_number.is_err() || second_number.is_err() {
-        println!("Ошибка ввода числа");
-        return;
-    }
-    let a = first_number.unwrap();
-    let b = second_number.unwrap();
     if !a.is_finite() || !b.is_finite() {
         println!("Ошибка ввода числа");
         return;
